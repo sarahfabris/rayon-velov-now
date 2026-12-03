@@ -4,6 +4,9 @@ on:
   # The event: a commit that reaches GitHub
   push:
   workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"   # every hour, at minute 23
+
 
 jobs:
   count:
