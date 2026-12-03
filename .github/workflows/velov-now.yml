@@ -1,0 +1,27 @@
+name: Velov now
+
+on:
+  # The event: a commit that reaches GitHub
+  push:
+  workflow_dispatch:
+
+jobs:
+  count:
+    # The machine of GitHub that runs Linux
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        # The action that copies the code onto the runner, version 7
+        uses: actions/checkout@v7
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          # The version of Python of your laptop
+          python-version: "3.13"
+
+      - name: Install the libraries
+        run: pip install -r requirements.txt
+
+      - name: Count the empty stations
+        run: python velov_now.py
