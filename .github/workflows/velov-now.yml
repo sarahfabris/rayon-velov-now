@@ -35,3 +35,17 @@ jobs:
           echo "### Vélo'v right now" >> "$GITHUB_STEP_SUMMARY"
           # Add the output of the script velov_now.py at the end of the same file
           python velov_now.py >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the feed in the data lake
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          # The region: the variable AWS_DEFAULT_REGION of the repository
+          AWS_DEFAULT_REGION: ${{ vars.AWS_DEFAULT_REGION }}
+          # The bucket: the secret S3_BUCKET
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+        run: |
+          curl -s https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/station_status.json -o station_status.json
+          KEY="raw/velov-actions/$(date -u +%Y-%m-%d)/$(date -u +%H%M%S)_station_status.json"
+          aws s3 cp station_status.json "s3://$S3_BUCKET/$KEY"
+          echo "Saved in the data lake as $KEY" >> "$GITHUB_STEP_SUMMARY"
